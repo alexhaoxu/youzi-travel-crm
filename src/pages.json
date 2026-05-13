@@ -1,0 +1,210 @@
+{
+  "pages": [
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "首页"
+      }
+    },
+    {
+      "path": "pages/crm/customer/list",
+      "style": {
+        "navigationBarTitleText": "客户管理"
+      }
+    },
+    {
+      "path": "pages/crm/customer/detail",
+      "style": {
+        "navigationBarTitleText": "客户详情"
+      }
+    },
+    {
+      "path": "pages/crm/customer/add",
+      "style": {
+        "navigationBarTitleText": "新增客户"
+      }
+    },
+    {
+      "path": "pages/crm/lead/list",
+      "style": {
+        "navigationBarTitleText": "线索管理"
+      }
+    },
+    {
+      "path": "pages/crm/contract/list",
+      "style": {
+        "navigationBarTitleText": "合同管理"
+      }
+    },
+    {
+      "path": "pages/resource/scenic/list",
+      "style": {
+        "navigationBarTitleText": "景区管理"
+      }
+    },
+    {
+      "path": "pages/resource/scenic/add",
+      "style": {
+        "navigationBarTitleText": "新增景区"
+      }
+    },
+    {
+      "path": "pages/resource/hotel/list",
+      "style": {
+        "navigationBarTitleText": "酒店管理"
+      }
+    },
+    {
+      "path": "pages/resource/hotel/add",
+      "style": {
+        "navigationBarTitleText": "新增酒店"
+      }
+    },
+    {
+      "path": "pages/resource/restaurant/list",
+      "style": {
+        "navigationBarTitleText": "餐厅管理"
+      }
+    },
+    {
+      "path": "pages/resource/restaurant/add",
+      "style": {
+        "navigationBarTitleText": "新增餐厅"
+      }
+    },
+    {
+      "path": "pages/resource/vehicle/list",
+      "style": {
+        "navigationBarTitleText": "车队管理"
+      }
+    },
+    {
+      "path": "pages/resource/vehicle/add",
+      "style": {
+        "navigationBarTitleText": "新增车队"
+      }
+    },
+    {
+      "path": "pages/resource/guide/list",
+      "style": {
+        "navigationBarTitleText": "导游管理"
+      }
+    },
+    {
+      "path": "pages/resource/guide/add",
+      "style": {
+        "navigationBarTitleText": "新增导游"
+      }
+    },
+    {
+      "path": "pages/resource/shopping/list",
+      "style": {
+        "navigationBarTitleText": "购物点管理"
+      }
+    },
+    {
+      "path": "pages/resource/shopping/add",
+      "style": {
+        "navigationBarTitleText": "新增购物点"
+      }
+    },
+    {
+      "path": "pages/finance/accounting/list",
+      "style": {
+        "navigationBarTitleText": "记账管理"
+      }
+    },
+    {
+      "path": "pages/finance/accounting/add",
+      "style": {
+        "navigationBarTitleText": "新增记账"
+      }
+    },
+    {
+      "path": "pages/finance/profit/index",
+      "style": {
+        "navigationBarTitleText": "利润统计"
+      }
+    },
+    {
+      "path": "pages/finance/salary/list",
+      "style": {
+        "navigationBarTitleText": "工资管理"
+      }
+    },
+    {
+      "path": "pages/finance/supplier/list",
+      "style": {
+        "navigationBarTitleText": "供应商结算"
+      }
+    },
+    {
+      "path": "pages/finance/customer-pay/list",
+      "style": {
+        "navigationBarTitleText": "客户收款"
+      }
+    },
+    {
+      "path": "pages/statistics/index",
+      "style": {
+        "navigationBarTitleText": "数据报表"
+      }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": {
+        "navigationBarTitleText": "个人中心"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "柚子旅游CRM",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1890ff",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/icons/home.png",
+        "selectedIconPath": "static/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/crm/customer/list",
+        "text": "客户",
+        "iconPath": "static/icons/customer.png",
+        "selectedIconPath": "static/icons/customer-active.png"
+      },
+      {
+        "pagePath": "pages/resource/scenic/list",
+        "text": "资源",
+        "iconPath": "static/icons/accounting.png",
+        "selectedIconPath": "static/icons/accounting-active.png"
+      },
+      {
+        "pagePath": "pages/statistics/index",
+        "text": "报表",
+        "iconPath": "static/icons/chart.png",
+        "selectedIconPath": "static/icons/chart-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "static/icons/user.png",
+        "selectedIconPath": "static/icons/user-active.png"
+      }
+    ]
+  }
+}

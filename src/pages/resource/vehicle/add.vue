@@ -1,0 +1,188 @@
+<template>
+  <view class="container">
+    <view class="form-section">
+      <view class="section-title">车队信息</view>
+      
+      <view class="form-item">
+        <text class="form-label">车队名称 <text class="required">*</text></text>
+        <input type="text" placeholder="请输入车队名称" v-model="form.name" />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">联系人 <text class="required">*</text></text>
+        <input type="text" placeholder="请输入联系人姓名" v-model="form.contact" />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">联系电话 <text class="required">*</text></text>
+        <input type="number" placeholder="请输入联系电话" v-model="form.phone" />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">地址</text>
+        <textarea placeholder="请输入车队地址" v-model="form.address" :maxlength="500"></textarea>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">备注</text>
+        <textarea placeholder="请输入备注信息" v-model="form.remark" :maxlength="500"></textarea>
+      </view>
+    </view>
+
+    <view class="submit-btn" @click="handleSubmit">
+      <text>{{ isEdit ? '保存修改' : '保存车队' }}</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { api } from '@/api/mock'
+
+const isEdit = ref(false)
+const vehicleId = ref('')
+
+const form = ref({
+  name: '',
+  contact: '',
+  phone: '',
+  address: '',
+  remark: '',
+})
+
+const handleSubmit = () => {
+  if (!form.value.name.trim()) {
+    uni.showToast({ title: '请输入车队名称', icon: 'none' })
+    return
+  }
+  if (!form.value.contact.trim()) {
+    uni.showToast({ title: '请输入联系人', icon: 'none' })
+    return
+  }
+  if (!form.value.phone.trim()) {
+    uni.showToast({ title: '请输入联系电话', icon: 'none' })
+    return
+  }
+
+  const data = {
+    id: isEdit.value ? vehicleId.value : 'V' + Date.now(),
+    ...form.value,
+  }
+
+  if (isEdit.value) {
+    api.vehicle.update(data).then(res => {
+      if (res.code === 0) {
+        uni.showToast({ title: '修改成功', icon: 'success' })
+        setTimeout(() => { uni.navigateBack() }, 1500)
+      }
+    })
+  } else {
+    api.vehicle.create(data).then(res => {
+      if (res.code === 0) {
+        uni.showToast({ title: '添加成功', icon: 'success' })
+        setTimeout(() => { uni.navigateBack() }, 1500)
+      }
+    })
+  }
+}
+
+onMounted(() => {
+  const pages = getCurrentPages()
+  const currentPage = pages[pages.length - 1] as any
+  const options = currentPage?.options || {}
+  
+  if (options.id) {
+    isEdit.value = true
+    vehicleId.value = options.id
+    api.vehicle.get(options.id).then(res => {
+      if (res.code === 0 && res.data) {
+        const data = res.data
+        form.value = {
+          name: data.name,
+          contact: data.contact,
+          phone: data.phone,
+          address: data.address || '',
+          remark: data.remark || '',
+        }
+      }
+    })
+  }
+})
+</script>
+
+<style lang="scss" scoped>
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 20rpx;
+  padding-bottom: 160rpx;
+}
+
+.form-section {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f1f1f;
+  margin-bottom: 24rpx;
+}
+
+.form-item {
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #666666;
+  margin-bottom: 12rpx;
+
+  .required {
+    color: #f5222d;
+  }
+}
+
+.form-item input {
+  width: 100%;
+  height: 88rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.form-item textarea {
+  width: 100%;
+  height: 160rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.submit-btn {
+  position: fixed;
+  left: 20rpx;
+  right: 20rpx;
+  bottom: 40rpx;
+  height: 96rpx;
+  background: linear-gradient(135deg, #722ed1 0%, #531dab 100%);
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(114, 46, 209, 0.4);
+
+  text {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #ffffff;
+  }
+}
+</style>

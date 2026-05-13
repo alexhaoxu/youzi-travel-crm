@@ -1,0 +1,26 @@
+{
+  "name": "柚子旅游CRM",
+  "appid": "__UNI__YOUZI_TRAVEL",
+  "description": "柚子旅游CRM系统",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "h5": {
+    "title": "柚子旅游CRM",
+    "router": {
+      "mode": "hash",
+      "base": "./"
+    }
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false
+    },
+    "usingComponents": true
+  },
+  "dingtalk": {
+    "appid": "",
+    "usingComponents": true
+  }
+}
