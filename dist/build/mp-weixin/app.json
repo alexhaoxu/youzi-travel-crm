@@ -1,0 +1,76 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/index/index",
+    "pages/crm/customer/list",
+    "pages/crm/customer/detail",
+    "pages/crm/customer/add",
+    "pages/crm/lead/list",
+    "pages/crm/contract/list",
+    "pages/resource/scenic/list",
+    "pages/resource/scenic/add",
+    "pages/resource/hotel/list",
+    "pages/resource/hotel/add",
+    "pages/resource/restaurant/list",
+    "pages/resource/restaurant/add",
+    "pages/resource/vehicle/list",
+    "pages/resource/vehicle/add",
+    "pages/resource/guide/list",
+    "pages/resource/guide/add",
+    "pages/resource/shopping/list",
+    "pages/resource/shopping/add",
+    "pages/finance/accounting/list",
+    "pages/finance/accounting/add",
+    "pages/finance/profit/index",
+    "pages/finance/salary/list",
+    "pages/finance/supplier/list",
+    "pages/finance/customer-pay/list",
+    "pages/statistics/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "柚子旅游CRM",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1890ff",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/icons/home.png",
+        "selectedIconPath": "static/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/crm/customer/list",
+        "text": "客户",
+        "iconPath": "static/icons/customer.png",
+        "selectedIconPath": "static/icons/customer-active.png"
+      },
+      {
+        "pagePath": "pages/resource/scenic/list",
+        "text": "资源",
+        "iconPath": "static/icons/accounting.png",
+        "selectedIconPath": "static/icons/accounting-active.png"
+      },
+      {
+        "pagePath": "pages/statistics/index",
+        "text": "报表",
+        "iconPath": "static/icons/chart.png",
+        "selectedIconPath": "static/icons/chart-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "static/icons/user.png",
+        "selectedIconPath": "static/icons/user-active.png"
+      }
+    ]
+  },
+  "usingComponents": {}
+}
